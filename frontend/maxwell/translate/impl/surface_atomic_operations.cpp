@@ -69,9 +69,13 @@ IR::Value MakeCoords(TranslatorVisitor& v, IR::Reg reg, Type type) {
     case Type::_1D:
     case Type::BUFFER_1D:
         return v.X(reg);
+    case Type::ARRAY_1D:
     case Type::_2D:
+        // Array layers are carried as an additional coordinate component.
         return v.ir.CompositeConstruct(v.X(reg), v.X(reg + 1));
+    case Type::ARRAY_2D:
     case Type::_3D:
+        // 2D array layer is the third coordinate, like the Z coordinate of a 3D image.
         return v.ir.CompositeConstruct(v.X(reg), v.X(reg + 1), v.X(reg + 2));
     default:
         break;
