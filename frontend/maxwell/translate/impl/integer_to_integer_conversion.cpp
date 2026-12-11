@@ -75,11 +75,11 @@ void I2I(TranslatorVisitor& v, u64 insn, const IR::U32& src_a) {
 
     if (i2i.src_fmt == IntegerWidth::Short && (i2i.selector == 1 || i2i.selector == 3)) {
         throw NotImplementedException("16-bit source format incompatible with selector {}",
-                                      i2i.selector);
+                                      i2i.selector.Value());
     }
     if (i2i.src_fmt == IntegerWidth::Word && i2i.selector != 0) {
         throw NotImplementedException("32-bit source format incompatible with selector {}",
-                                      i2i.selector);
+                                      i2i.selector.Value());
     }
 
     const s32 selector{static_cast<s32>(i2i.selector)};
