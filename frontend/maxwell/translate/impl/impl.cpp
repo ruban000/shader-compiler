@@ -126,10 +126,10 @@ static std::pair<IR::U32, IR::U32> CbufAddr(u64 insn) {
     } const cbuf{insn};
 
     if (cbuf.binding >= 18) {
-        throw NotImplementedException("Out of bounds constant buffer binding {}", cbuf.binding);
+        throw NotImplementedException("Out of bounds constant buffer binding {}", cbuf.binding.Value());
     }
     if (cbuf.offset >= 0x10'000) {
-        throw NotImplementedException("Out of bounds constant buffer offset {}", cbuf.offset);
+        throw NotImplementedException("Out of bounds constant buffer offset {}", cbuf.offset.Value());
     }
     const IR::Value binding{static_cast<u32>(cbuf.binding)};
     const IR::Value byte_offset{static_cast<u32>(cbuf.offset) * 4};
