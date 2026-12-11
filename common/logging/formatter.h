@@ -13,7 +13,7 @@
 template <typename E>
 struct fmt::formatter<E, std::enable_if_t<std::is_enum_v<E>, char>> : formatter<std::underlying_type_t<E>> {
     template <typename FormatContext>
-    auto format(const E& value, FormatContext& ctx) -> decltype(ctx.out()) const {
+    auto format(const E& value, FormatContext& ctx) const -> decltype(ctx.out()) {
         return fmt::formatter<std::underlying_type_t<E>>::format(static_cast<std::underlying_type_t<E>>(value), ctx);
     }
 };
