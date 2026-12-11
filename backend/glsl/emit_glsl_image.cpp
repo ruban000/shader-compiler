@@ -337,7 +337,7 @@ void EmitImageGather(EmitContext& ctx, IR::Inst& inst, const IR::Value& index,
     if (!sparse_inst || !supports_sparse) {
         if (offset.IsEmpty()) {
             ctx.Add("{}=textureGather({},{},int({}));", texel, texture, coords,
-                    info.gather_component);
+                    info.gather_component.Value());
             return;
         }
         if (offset2.IsEmpty()) {
